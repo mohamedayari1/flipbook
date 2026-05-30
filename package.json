@@ -1,0 +1,27 @@
+{
+  "name": "fleepbook",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Flipbook SaaS Platform",
+  "scripts": {
+    "dev": "concurrently \"bun run dev:server\" \"bun run dev:client\"",
+    "dev:server": "bun run --filter server dev",
+    "dev:client": "bun run --filter client dev",
+    "build": "bun run --filter '*' build",
+    "build:server": "bun run --filter server build",
+    "build:client": "bun run --filter client build",
+    "docker:up": "docker compose up -d",
+    "docker:down": "docker compose down",
+    "docker:logs": "docker compose logs -f",
+    "db:migrate": "bun run --filter server migrate",
+    "db:seed": "bun run --filter server seed"
+  },
+  "workspaces": [
+    "client",
+    "server",
+    "shared"
+  ],
+  "devDependencies": {
+    "concurrently": "^8.2.2"
+  }
+}

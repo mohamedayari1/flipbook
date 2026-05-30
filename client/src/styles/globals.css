@@ -1,0 +1,75 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    @apply scroll-smooth;
+  }
+
+  body {
+    @apply bg-gray-50 text-gray-900 antialiased;
+  }
+}
+
+@layer components {
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-lg px-4 py-2 font-medium transition-colors focus:outline-none focus:ring-2 focus:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50;
+  }
+
+  .btn-primary {
+    @apply btn bg-primary-600 text-white hover:bg-primary-700 focus:ring-primary-500;
+  }
+
+  .btn-secondary {
+    @apply btn bg-gray-100 text-gray-900 hover:bg-gray-200 focus:ring-gray-500;
+  }
+
+  .btn-danger {
+    @apply btn bg-red-600 text-white hover:bg-red-700 focus:ring-red-500;
+  }
+
+  .btn-ghost {
+    @apply btn text-gray-600 hover:bg-gray-100 hover:text-gray-900;
+  }
+
+  .input {
+    @apply w-full rounded-lg border border-gray-300 px-4 py-2 focus:border-primary-500 focus:outline-none focus:ring-2 focus:ring-primary-500/20;
+  }
+
+  .input-error {
+    @apply border-red-500 focus:border-red-500 focus:ring-red-500/20;
+  }
+
+  .card {
+    @apply rounded-xl bg-white shadow-sm;
+  }
+}
+
+/* Flipbook Viewer Styles */
+.flipbook-container {
+  @apply relative;
+}
+
+.flipbook-page {
+  @apply overflow-hidden;
+  background: linear-gradient(to right, #f5f5f5 0%, #fff 5%, #fff 95%, #f5f5f5 100%);
+}
+
+.flipbook-page img {
+  @apply pointer-events-none select-none;
+  -webkit-user-drag: none;
+}
+
+/* Page flip shadows and effects */
+.stf__wrapper {
+  @apply mx-auto;
+}
+
+.stf__parent {
+  @apply relative;
+}
+
+.stf__block {
+  @apply overflow-visible;
+}
